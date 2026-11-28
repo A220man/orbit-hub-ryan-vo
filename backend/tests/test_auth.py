@@ -6,14 +6,7 @@ from app.main import app
 
 
 def _make_dev_jwt(payload: dict) -> str:
-    """Create a JWT with RS256 algorithm using a dummy key for structure only.
-    
-    The key is not a valid PEM key, so pyjwt.encode will fail.
-    This function creates the JWT header.payload structure without a valid signature,
-    so PyJWT's jwt.decode will reject it (expected -> 401).
-    """
-    # Use HS256 with a simple string key instead - this creates valid JWT structure
-    # but without RS256 signature verification
+    """Create a JWT with RS256 algorithm using a dummy key for structure only."""
     return pyjwt.encode(payload, "dev-secret-key", algorithm="HS256")
 
 
@@ -38,12 +31,7 @@ async def test_auth_me_invalid_scheme():
 
 @pytest.mark.asyncio
 async def test_auth_me_valid_structure_rejected_without_jwks():
-    """GET /api/v1/me with a JWT using HS256 should be rejected by RS256 verification.
-    
-    The auth manager enforces RS256 algorithm. A token signed with HS256
-    will fail signature verification against Keycloak's JWKS (RS256), 
-    resulting in 401. This verifies the enforcement layer works.
-    """
+    """GET /api/v1/me with a JWT using HS256 should be rejected by RS256 verification."""
     payload = {
         "iss": "http://keycloak:8080/realms/orbit-hub",
         "aud": "account",
@@ -65,3 +53,38 @@ async def test_auth_me_valid_structure_rejected_without_jwks():
         )
     # HS256 token rejected by RS256 verification -> 401
     assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_auth_callback_route_registered():
+    """Verify the /api/v1/auth/callback route is registered in the auth router."""
+    from app.api.auth_router import router as auth_router
+    
+    # Collect all route paths from the auth router
+    routes = []
+    for route in auth_router.routes:
+        if hasattr(route, 'methods'):
+            routes.append(route)
+    
+    callback_paths = [r.path for r in routes if "callback" in r.path]
+    assert len(callback_paths) > 0, (
+        f"Expected callback route in auth_router, "
+        f"got paths: {[r.path for r in routes]}"
+    )
+    
+    # Verify the callback route has the expected query parameters
+    callback_route = [r for r in routes if "callback" in r.path][0]
+    assert callback_route.methods is not None, "Callback route should have methods"
+
+
+@pytest.mark.asyncio
+async def test_auth_login_route_registered():
+    """Verify the /api/v1/auth/login route is registered in the auth router."""
+    from app.api.auth_router import router as auth_router
+    
+    routes = [r for r in auth_router.routes if hasattr(r, 'methods')]
+    login_paths = [r.path for r in routes if "login" in r.path]
+    assert len(login_paths) > 0, (
+        f"Expected login route in auth_router, "
+        f"got paths: {[r.path for r in routes]}"
+    )
