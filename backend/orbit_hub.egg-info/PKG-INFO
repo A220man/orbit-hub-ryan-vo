@@ -1,0 +1,26 @@
+Metadata-Version: 2.4
+Name: orbit-hub
+Version: 1.0.0
+Summary: Orbit Hub - AI/ML Developer Tools
+Author-email: Ryan Vo <ryandtvo@gmail.com>
+License: MIT
+Keywords: ai,ml,model-registry,evaluation,llm,fastapi
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi==0.115.0
+Requires-Dist: uvicorn[standard]==0.32.0
+Requires-Dist: pydantic==2.9.2
+Requires-Dist: pydantic-settings==2.5.2
+Requires-Dist: sqlalchemy==2.0.34
+Requires-Dist: alembic==1.13.2
+Requires-Dist: python-dotenv==1.0.1
+Requires-Dist: httpx==0.27.2
+Provides-Extra: dev
+Requires-Dist: pytest==8.3.3; extra == "dev"
+Requires-Dist: pytest-asyncio==0.23.8; extra == "dev"
+Requires-Dist: pytest-httpx==0.28.0; extra == "dev"

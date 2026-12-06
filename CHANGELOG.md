@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 — OIDC authentication
+
+### Added
+- **Keycloak OIDC integration** (docker-compose.yaml): keycloak service configured, issuer URL and client ID set in backend environment
+- **Backend JWT validation** (auth_router.py, auth/manager.py): RS256 signature verification via Keycloak JWKS, audience/issuer validation, token expiration handling
+- **Frontend login/logout flow** (AuthButton.tsx, App.tsx, api/client.ts): Keycloak OAuth authorization code flow with redirect to `/api/v1/auth/callback`, token storage in localStorage, authenticated API calls with Bearer token, Login/Hello User/Logout UI
+- **Protected API endpoint** (/api/v1/me): Bearer token authentication via `get_current_user` dependency
+
+### Changed
+- Updated `frontend/src/api/client.ts`: Added `getAuthHeaders()` that reads token from localStorage and includes it as Bearer auth in all API calls
+- Updated `frontend/src/App.tsx`: Added `AuthButton` component to header for login/logout state management
+- Updated `PLAN.md`: Marked auth-oidc acceptance criteria as done
+- Updated `STATUS.md`: documented completed items and no outstanding findings
+
+### Fixed
+- TypeScript type safety in frontend API client (proper handling of optional headers)
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -7,80 +28,3 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.7.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.6.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.5.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.4.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.3.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-### Added
-- Model metadata display in ModelCard (collapsible JSON view)
-- JSON validation for metadata field in model create/edit form
-- Frontend CSS styles for metadata display
-
-## 1.2.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-### Added
-- Model list sorting by name, framework, version, created_at, updated_at
-- Backend API sort_by and sort_order query parameters
-- Frontend dropdown controls for sorting
-- Backend tests for sorting functionality
-
-## 1.1.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-### Fixed
-- Removed unused TypeScript imports in ModelRegistry component
-- Fixed Pydantic v2 deprecation warning by migrating from class-based Config to SettingsConfigDict
-
-## 1.0.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-### Added
-- FastAPI backend with health check endpoint
-- React + TypeScript + Vite frontend
-- Docker Compose for backend and frontend
-- Backend health test (pytest + httpx)
-- Frontend health status component with test (vitest + testing-library)
-- Basic project structure and configuration files
-- README with architecture diagram and API reference
-- MIT License
-## 1.0.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.0.0] - 2026-10-22
-
-### Added
-- FastAPI backend with health check endpoint
-- React + TypeScript + Vite frontend
-- Docker Compose for backend and frontend
-- Backend health test (pytest + httpx)
-- Frontend health status component with test (vitest + testing-library)
-- Basic project structure and configuration files
-- README with architecture diagram and API reference
-- MIT License
