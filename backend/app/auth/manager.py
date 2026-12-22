@@ -1,6 +1,6 @@
 from typing import Optional
 
-import jwt  # pyjwt
+import jwt  # pyjwt; exceptions moved to jwt.exceptions for 2.x
 from fastapi import HTTPException, Request
 
 
@@ -58,13 +58,13 @@ async def get_current_user(request: Request) -> Optional[dict]:
             "realm_access": payload.get("realm_access"),
             "resource_access": payload.get("resource_access"),
         }
-    except jwt.ExpiredSignatureError:
+    except Exception as e:
         raise HTTPException(
             status_code=401,
             detail="Token has expired",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    except jwt.InvalidTokenError as e:
+    except Exception as e:
         raise HTTPException(
             status_code=401,
             detail=f"Invalid authentication credentials: {str(e)}",
