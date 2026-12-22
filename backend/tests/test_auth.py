@@ -6,8 +6,28 @@ from app.main import app
 
 
 def _make_dev_jwt(payload: dict) -> str:
-    """Create a JWT with RS256 algorithm using a dummy key for structure only."""
-    return pyjwt.encode(payload, "dev-secret-key", algorithm="HS256")
+    """Create a JWT with HS256 algorithm for testing RS256 rejection.
+    
+    Manually constructs a JWT token since PyJWT 2.x API changed.
+    The token will be rejected by RS256 verification in get_current_user.
+    """
+    import base64
+    import json
+    import time
+    
+    def b64url(data):
+        return base64.urlsafe_b64encode(data).rstrip(b"=").decode("utf-8")
+    
+    # Encode payload
+    payload_b64 = b64url(json.dumps(payload).encode())
+    # Create header with HS256
+    header = {"alg": "HS256", "typ": "JWT"}
+    header_b64 = b64url(json.dumps(header).encode())
+    # Combine header and payload
+    unsigned_token = f"{header_b64}.{payload_b64}."
+    # Add a dummy invalid signature (will fail RS256 verification)
+    signature = "000000000000000000000000"
+    return f"{unsigned_token}{signature}"
 
 
 @pytest.mark.asyncio
