@@ -58,13 +58,13 @@ async def get_current_user(request: Request) -> Optional[dict]:
             "realm_access": payload.get("realm_access"),
             "resource_access": payload.get("resource_access"),
         }
-    except Exception as e:
+    except jwt.ExpiredSignatureError:
         raise HTTPException(
             status_code=401,
             detail="Token has expired",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    except Exception as e:
+    except jwt.InvalidTokenError as e:
         raise HTTPException(
             status_code=401,
             detail=f"Invalid authentication credentials: {str(e)}",
